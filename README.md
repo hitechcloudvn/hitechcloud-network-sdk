@@ -36,7 +36,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 | Language | Install |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-network-sdk/releases/download/v0.1.0/hitechcloud-network-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-network @ git+https://github.com/hitechcloudvn/hitechcloud-network-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-network @ git+https://github.com/hitechcloudvn/hitechcloud-network-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-network-sdk/go@v0.1.0` |
 | PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-network-sdk"}` to `repositories`, then `composer require hitechcloud/network-sdk:^0.1` |
 | Java 17+ | download `hitechcloud-network-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-network:0.1.0` once published) |
