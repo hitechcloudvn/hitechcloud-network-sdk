@@ -1,0 +1,344 @@
+{
+  "key": "network",
+  "title": "HiTechCloud Network",
+  "summary_en": "Manage IP addresses, reverse DNS, IPAM and networking services (load balancer, VPN, CDN, InterConnect) through the User API.",
+  "summary_vi": "Quản lý địa chỉ IP, reverse DNS, IPAM và dịch vụ mạng (load balancer, VPN, CDN, InterConnect) qua User API.",
+  "products": [
+    "/colocation",
+    "/vcdn",
+    "/virtual-private-network-vpn"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "vcdn",
+      "title": "vCDN",
+      "page": "/vcdn",
+      "categories": [
+        "vcdn"
+      ]
+    },
+    {
+      "key": "vpn",
+      "title": "Virtual Private Network (VPN)",
+      "page": "/virtual-private-network-vpn",
+      "categories": [
+        "virtual-private-network--vpn-"
+      ]
+    },
+    {
+      "key": "ip-ranges",
+      "title": "IP address ranges",
+      "page": "/colocation",
+      "categories": [
+        "v-ng--a-ch--ip"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "ip",
+      "group": "networkServices",
+      "method": "GET",
+      "path": "/service/{id}/ip",
+      "summary_en": "IP Addresses",
+      "summary_vi": "IP Addresses",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "rdns",
+      "group": "networkServices",
+      "method": "GET",
+      "path": "/service/{id}/rdns",
+      "summary_en": "Reverse DNS",
+      "summary_vi": "Reverse DNS",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "uprdns",
+      "group": "networkServices",
+      "method": "POST",
+      "path": "/service/{id}/rdns",
+      "summary_en": "Update rDNS",
+      "summary_vi": "Update rDNS",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "ipaddress",
+          "type": "array",
+          "required": false,
+          "description": "Use Ip address as parameter key and hostname as value"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "info",
+      "group": "ipprovisioningSingle",
+      "method": "GET",
+      "path": "/service/{id}/ipsingle/info",
+      "summary_en": "Assigned IPs",
+      "summary_vi": "Assigned IPs",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "ips",
+      "group": "hiTechCloudIpam",
+      "method": "GET",
+      "path": "/service/{id}/htcipam/ips",
+      "summary_en": "Service IP addresses",
+      "summary_vi": "Service IP addresses",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "subnets",
+      "group": "hiTechCloudIpam",
+      "method": "GET",
+      "path": "/service/{id}/htcipam/subnets",
+      "summary_en": "Service subnets",
+      "summary_vi": "Service subnets",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "getrdns",
+      "group": "hiTechCloudIpam",
+      "method": "GET",
+      "path": "/service/{id}/htcipam/rdns",
+      "summary_en": "Read reverse DNS",
+      "summary_vi": "Read reverse DNS",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "setrdns",
+      "group": "hiTechCloudIpam",
+      "method": "POST",
+      "path": "/service/{id}/htcipam/rdns",
+      "summary_en": "Set reverse DNS",
+      "summary_vi": "Set reverse DNS",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "ip",
+          "type": "string",
+          "required": true,
+          "description": "The address to change, as text"
+        },
+        {
+          "name": "hostname",
+          "type": "string",
+          "required": false,
+          "description": "Hostname for the PTR record; empty clears it"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    }
+  ]
+}
