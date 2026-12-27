@@ -1,6 +1,6 @@
 # HiTechCloud Network — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-network:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-network:0.2.1` (Java 17+).
 
 ```java
 NetworkClient client = ClientOptions.builder()
