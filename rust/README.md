@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Network. Async (Tokio + reqwest with rustls); 
 
 ```toml
 [dependencies]
-hitechcloud-network = { git = "https://github.com/hitechcloudvn/hitechcloud-network-sdk" }
+hitechcloud-network = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
