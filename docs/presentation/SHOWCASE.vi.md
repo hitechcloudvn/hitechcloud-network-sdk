@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-network-sdk-vi.pptx) · [PDF](hitechcloud-n
 | Bảng quy hoạch IP lúc nào cũng cũ | Công cụ của bạn đọc IP và dải mạng được cấp từ API |
 | Máy chủ thư phải chờ ticket đặt reverse DNS | Script của bạn tự đặt tên bằng lời gọi cập nhật rDNS |
 | Nhóm di động và nhóm máy chủ hiểu API mỗi bên một kiểu | Client Kotlin, Swift, Dart theo cùng quy tắc với client phía máy chủ |
-| Xử lý lỗi bằng cách so mã trạng thái từng chỗ | Lỗi có kiểu riêng: xác thực, không tìm thấy, vượt giới hạn và các loại khác |
 
 ## Nhóm mạng gồm những gì
 

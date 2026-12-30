@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-network-sdk-en.pptx) · [PDF](hitechcloud-net
 | The IP plan is a document that is always out of date | Your tools read assigned IPs and subnets from the API |
 | A mail server waits for a reverse DNS ticket | setrdns sets the name from your own script |
 | The mobile team and the server team read the API differently | Kotlin, Swift and Dart clients follow the same rules as the server ones |
-| Error handling means comparing status codes by hand | Errors arrive as types: authentication, not found, rate limit and more |
 
 ## What the network group covers
 
